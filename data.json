@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-11-30T05:52:03.065109Z",
+  "updated_at": "2026-12-01T13:55:47.630839Z",
   "overnight": {
-    "dow_pct": 1.18,
-    "nasdaq_pct": 2.31,
-    "usdtwd": 32.92
+    "dow_pct": 0.1,
+    "nasdaq_pct": 1.45,
+    "usdtwd": 32.9
   },
   "taiwan_focus": {
     "tsmc_close": 2280.0,
-    "mtk_close": 3995.0,
-    "taiex_close": 40933.0
+    "mtk_close": 4160.0,
+    "taiex_close": 41540.0
   },
   "institutional_flow": {
-    "foreign": -296.28,
-    "trust": 85.21,
-    "dealer": 20.32
+    "foreign": 17.61,
+    "trust": 245.84,
+    "dealer": -11.34
   },
   "technical": {
-    "rsi14": 45.5,
-    "k": 61.7,
-    "d": 44.9,
-    "bias20": 0.67
+    "rsi14": 42.8,
+    "k": 71.5,
+    "d": 54.0,
+    "bias20": 2.36
   },
   "macro": {
-    "us10y_yield": 4.85,
+    "us10y_yield": 4.94,
     "wti_price": 82.24
   },
   "taifex_night": {
-    "last": 39492.0,
-    "change_pct": 0.0
+    "last": 39153.0,
+    "change_pct": -0.5
   }
 }
