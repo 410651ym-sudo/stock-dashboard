@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>台股專業操盤共識與全球宏觀儀表板</title>
+<meta name="claude:search" content="台股與全球總經的個人儀表板，分儀表板、意見領袖、行事曆三個分頁。顯示隔夜美股、台指期夜盤、三大法人、RSI/KD/乖離率燈號、15 位台美意見領袖立場比例與最新新聞連結、近期財經行事曆，每個數字附白話說明。米白咖啡色淺色調，手機電腦通用。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -163,11 +164,68 @@
   footer p { margin: 4px 0; }
   footer strong { color: var(--text); }
 
+  /* App 分頁導覽 */
+  .app-nav {
+    display: flex;
+    gap: 4px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    margin: 20px 0 24px;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+  }
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 8px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-btn .nav-icon { font-size: 10px; color: var(--border); }
+  .nav-btn.active { background: var(--accent); color: #fff; }
+  .nav-btn.active .nav-icon { color: #fff; }
+  .nav-btn:hover:not(.active) { background: var(--panel-raised); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
   @media (max-width: 480px) {
     .masthead-top { flex-direction: column; align-items: flex-start; }
     .style-row { grid-template-columns: 1fr; }
+    .app-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      top: auto;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      margin: 0;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+    .nav-btn { flex-direction: column; gap: 2px; font-size: 11px; padding: 6px 4px; }
+    .wrap { padding-bottom: 88px; }
   }
 </style>
+
+
 </head>
 <body>
 <div class="wrap">
@@ -175,7 +233,7 @@
   <header class="masthead">
     <div class="masthead-top">
       <h1>台股專業操盤共識與全球宏觀儀表板</h1>
-      <span class="updated-tag" id="updatedTag">資料更新於 2026-09-16 08:00（示範資料）</span>
+      <span class="updated-tag" id="updatedTag">資料載入中…</span>
     </div>
     <div class="tagline">個人資訊整理 · 追蹤 15 位台美意見領袖 · 依市場數據自動更新</div>
   </header>
@@ -184,6 +242,14 @@
     <strong>資料載入中…</strong> 正在讀取最新市場數據。
   </div>
 
+
+  <nav class="app-nav" id="appNav">
+    <button class="nav-btn active" data-tab="dashboard"><span class="nav-icon">◆</span><span>儀表板</span></button>
+    <button class="nav-btn" data-tab="opinions"><span class="nav-icon">◆</span><span>意見領袖</span></button>
+    <button class="nav-btn" data-tab="calendar"><span class="nav-icon">◆</span><span>行事曆</span></button>
+  </nav>
+
+  <div class="tab-panel active" id="tab-dashboard">
   <div class="section-block">
   <h2>隔夜國際市場總覽</h2>
   <div class="section-sub">開盤前先看這裡——美股怎麼收，直接影響台股今天怎麼開</div>
@@ -192,19 +258,19 @@
       <div class="label">道瓊工業指數</div>
       <div class="value" id="dowPct">—</div>
       <div class="note">美股收盤</div>
-      <div class="explain"><b>白話：</b>美國傳統大型公司股票的平均表現。收紅通常代表市場氣氛偏樂觀，對台股開盤是比較好的訊號。</div>
+      <div class="explain" id="dowExplain"><b>白話：</b>美國傳統大型公司股票的平均表現，是觀察美股氣氛的指標之一。</div>
     </div>
     <div class="ticker-cell">
       <div class="label">那斯達克指數</div>
       <div class="value" id="nasdaqPct">—</div>
       <div class="note">美股收盤</div>
-      <div class="explain"><b>白話：</b>美國科技股為主的指數，台積電、聯發科這類科技股常跟它連動，這裡收黑，台股電子股開盤要留意。</div>
+      <div class="explain" id="nasdaqExplain"><b>白話：</b>美國科技股為主的指數，台積電、聯發科這類科技股常跟它連動。</div>
     </div>
     <div class="ticker-cell">
-      <div class="label">台指期夜盤</div>
+      <div class="label">台指期（日盤收盤）</div>
       <div class="value" id="taifexNight">—</div>
-      <div class="note" id="taifexNightNote">臺股期貨(TX)盤後時段</div>
-      <div class="explain"><b>白話：</b>晚上還有一個「先行版」的台股期貨在交易，可以先預告明天開盤大概會漲還是跌。</div>
+      <div class="note" id="taifexNightNote">臺股期貨(TX)近月合約</div>
+      <div class="explain" id="nightExplain"><b>白話：</b>台指期是用加權指數做出來的期貨，日盤收盤價通常和加權指數只差一點點，可以看出市場對後市偏樂觀還是保守。</div>
     </div>
     <div class="ticker-cell">
       <div class="label">美元/台幣</div>
@@ -221,31 +287,31 @@
     <div class="ticker-cell">
       <div class="label">台積電 2330</div>
       <div class="value" id="tsmcClose">—</div>
-      <div class="note">收盤價</div>
-      <div class="explain" id="tsmcNewsSlot"><b>白話：</b>這是台積電最新一個交易日的收盤價（新台幣/股）。可以觀察這個數字最近是持續上漲、下跌，還是在某個區間整理，幫助判斷短期買賣氣氛。</div>
+      <div class="note">最新價（收盤後為收盤價）</div>
+      <div class="explain" id="tsmcNewsSlot"><b>白話：</b>台積電的最新股價（新台幣/股），是台股權值最大的一檔，對加權指數影響很大。可以看這個數字最近是持續上漲、下跌，還是在區間整理。</div>
     </div>
     <div class="ticker-cell">
       <div class="label">聯發科 2454</div>
       <div class="value" id="mtkClose">—</div>
-      <div class="note">收盤價</div>
-      <div class="explain" id="mtkNewsSlot"><b>白話：</b>聯發科的收盤股價，數字自動更新。</div>
+      <div class="note">最新價（收盤後為收盤價）</div>
+      <div class="explain" id="mtkNewsSlot"><b>白話：</b>聯發科的最新股價（新台幣/股），是手機晶片大廠，常跟美股科技股連動。</div>
     </div>
     <div class="ticker-cell">
       <div class="label">10年期美債殖利率</div>
       <div class="value" id="us10y">—</div>
-      <div class="note">利率高檔震盪</div>
-      <div class="explain"><b>白話：</b>這個數字越高，資金越不急著跑去買股票，對股市是一種壓力。</div>
+      <div class="note">官方資料，常落後 1～2 個交易日</div>
+      <div class="explain"><b>白話：</b>這個數字越高，資金越傾向買領利息的債券、不急著買股票，對股市是一種壓力；數字下降則相反。</div>
     </div>
     <div class="ticker-cell">
       <div class="label">WTI 紐約原油</div>
       <div class="value" id="wti">—</div>
-      <div class="note">留意通膨牽制</div>
-      <div class="explain"><b>白話：</b>油價漲代表成本上升，物價可能跟著漲，央行就比較不敢降息。</div>
+      <div class="note">官方資料，常落後數日</div>
+      <div class="explain"><b>白話：</b>油價上漲，成本和物價可能跟著漲，央行就比較不敢降息；油價下跌，通膨壓力減輕，但有時也代表需求變弱，不一定是好事。</div>
     </div>
     <div class="ticker-cell">
       <div class="label">加權指數</div>
       <div class="value" id="taiexClose">—</div>
-      <div class="note">收盤指數</div>
+      <div class="note">最新價（收盤後為收盤價）</div>
       <div class="explain"><b>白話：</b>把所有台股股票平均起來看的整體表現。可以觀察這個數字最近幾天是漲多還是跌多，判斷大盤目前偏強還是偏弱。</div>
     </div>
     <div class="ticker-cell">
@@ -264,17 +330,17 @@
       <div class="flow-card">
         <div class="label">外資</div>
         <div class="value" id="foreignFlow">—</div>
-        <div class="explain" id="foreignFlowExplain"><b>白話：</b>外資今天的買賣超金額（億元）。外資資金量最大，連續賣超要注意大盤上檔壓力。</div>
+        <div class="explain" id="foreignFlowExplain"><b>白話：</b>外資最近一個已公布交易日的買賣超金額（億元）。</div>
       </div>
       <div class="flow-card">
         <div class="label">投信</div>
         <div class="value" id="trustFlow">—</div>
-        <div class="explain"><b>白話：</b>投信今天的買賣超金額（億元），季底作帳的股票短期人氣容易比較旺。</div>
+        <div class="explain" id="trustExplain"><b>白話：</b>投信（國內基金）的買賣超金額（億元）。</div>
       </div>
       <div class="flow-card">
         <div class="label">自營商</div>
         <div class="value" id="dealerFlow">—</div>
-        <div class="explain"><b>白話：</b>自營商今天的買賣超金額（億元），動作通常較短線，參考性比外資、投信低一些。</div>
+        <div class="explain" id="dealerExplain"><b>白話：</b>自營商的買賣超金額（億元），僅含自行買賣、不含避險部位。</div>
       </div>
     </div>
   </div>
@@ -286,29 +352,20 @@
       <div class="signal-card">
         <div class="signal-top"><span class="signal-name">大盤 RSI（14日）</span><span class="light yellow" id="rsiLight"></span></div>
         <div class="value" id="rsiValue">—</div>
-        <div class="explain"><b>白話：</b>數字在 0~100 之間，超過 70 通常算過熱（可能要漲多回檔），低於 30 算超跌（可能要止跌反彈），中間區域代表沒有明顯過熱或超跌。</div>
+        <div class="explain" id="rsiExplain"><b>白話：</b>數字在 0~100 之間，超過 70 通常算過熱，低於 30 算超跌，中間代表沒有明顯過熱或超跌。</div>
       </div>
       <div class="signal-card">
         <div class="signal-top"><span class="signal-name">大盤 KD 值</span><span class="light green" id="kdLight"></span></div>
         <div class="value" id="kdValue">—</div>
-        <div class="explain"><b>白話：</b>K 值由下往上穿過 D 值，通常視為短線止跌訊號；K 值由上往下穿過 D 值，則視為短線轉弱訊號。</div>
+        <div class="explain" id="kdExplain"><b>白話：</b>K 在 D 之上，短線偏強；K 在 D 之下，短線偏弱。</div>
       </div>
       <div class="signal-card">
         <div class="signal-top"><span class="signal-name">乖離率（20日均線）</span><span class="light red" id="biasLight"></span></div>
         <div class="value" id="biasValue">—</div>
-        <div class="explain"><b>白話：</b>股價跟均線差距過大（不論正負），代表短期漲跌可能過快，容易出現拉回或反彈修正。</div>
+        <div class="explain" id="biasExplain"><b>白話：</b>股價跟 20 日均線的差距，差距過大（不論正負）代表短期漲跌可能過快。</div>
       </div>
     </div>
   </div>
-
-  <div class="section-block">
-    <h2>近期財經行事曆</h2>
-    <div class="section-sub" id="calendarSub">涵蓋 FOMC、非農/CPI/PPI/PCE、台指期結算、除息日，依官方時程自動更新</div>
-    <div class="calendar-list" id="calendarList">
-      <div class="cal-row"><div class="cal-body"><div class="cal-title">資料載入中…</div></div></div>
-    </div>
-  </div>
-
   <div class="brief">
     <span class="brief-label">當前作戰戰情</span>
     <span id="briefText">資料載入中…</span>
@@ -316,16 +373,16 @@
 
   <section class="section-block">
     <h2>市場多空立場比例</h2>
-    <div class="section-sub">15 位意見領袖，示範統計</div>
-    <div class="ratio-bar">
-      <div class="ratio-seg bull" style="flex:5">看多 5</div>
-      <div class="ratio-seg neutral" style="flex:7">中立 7</div>
-      <div class="ratio-seg bear" style="flex:3">看空 3</div>
+    <div class="section-sub" id="ratioSub">依 15 位意見領袖卡片自動統計</div>
+    <div class="ratio-bar" id="ratioBar">
+      <div class="ratio-seg bull" id="ratioSegBull" style="flex:5">看多 5</div>
+      <div class="ratio-seg neutral" id="ratioSegNeutral" style="flex:7">中立 7</div>
+      <div class="ratio-seg bear" id="ratioSegBear" style="flex:3">看空 3</div>
     </div>
     <div class="ratio-legend">
-      <span><span class="dot bull"></span>看多（5 位）</span>
-      <span><span class="dot neutral"></span>中立觀望（7 位）</span>
-      <span><span class="dot bear"></span>看空防守（3 位）</span>
+      <span><span class="dot bull"></span>看多（<span id="ratioLegendBull">5</span> 位）</span>
+      <span><span class="dot neutral"></span>中立觀望（<span id="ratioLegendNeutral">7</span> 位）</span>
+      <span><span class="dot bear"></span>看空防守（<span id="ratioLegendBear">3</span> 位）</span>
     </div>
   </section>
 
@@ -350,7 +407,9 @@
       </div>
     </div>
   </div>
+  </div>
 
+  <div class="tab-panel" id="tab-opinions">
   <section class="section-block">
     <h2>意見領袖操作風格 × 風險管理對照表</h2>
     <div class="section-sub">白話：不同類型的意見，能拿來做的判斷不一樣——先搞懂這張表，再去看下面每個人的看法，才不會誤把「長線觀點」拿去做「當沖決定」。</div>
@@ -623,14 +682,56 @@
       </div>
     </div>
   </section>
+  </div>
+
+  <div class="tab-panel" id="tab-calendar">
+  <div class="section-block">
+    <h2>近期財經行事曆</h2>
+    <div class="section-sub" id="calendarSub">涵蓋 FOMC、非農/CPI/PPI/PCE、台指期結算、除息日，依官方時程自動更新</div>
+    <div class="calendar-list" id="calendarList">
+      <div class="cal-row"><div class="cal-body"><div class="cal-title">資料載入中…</div></div></div>
+    </div>
+  </div>
+  </div>
+
 
   <footer>
     <p><strong>本頁僅為個人資訊整理，非投資建議，盈虧自負。</strong></p>
     <p>所有意見領袖觀點為其個人立場之整理摘要，可能與其原始發言時間點不同，請以當事人最新公開發言為準。</p>
-    <p>本版本為排版與結構預覽，數字為示範資料，尚未接上自動化即時來源。</p>
+    <p>市場數據、財經行事曆、意見領袖新聞連結由程式每日自動更新；意見領袖立場摘要與操盤紀律則為人工整理維護。</p>
   </footer>
 
 </div>
+
+<script>
+// 分頁切換邏輯：獨立於下面的資料讀取，網址列用 # 記住目前在哪一頁，
+// 重新整理或分享連結都會停在同一分頁。
+(function () {
+  const validTabs = ["dashboard", "opinions", "calendar"];
+
+  function activateTab(tab) {
+    if (!validTabs.includes(tab)) tab = "dashboard";
+    document.querySelectorAll(".tab-panel").forEach((el) => {
+      el.classList.toggle("active", el.id === "tab-" + tab);
+    });
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tab = btn.getAttribute("data-tab");
+      history.replaceState(null, "", "#" + tab);
+      activateTab(tab);
+    });
+  });
+
+  const initialTab = (location.hash || "#dashboard").replace("#", "");
+  activateTab(initialTab);
+})();
+</script>
 
 <script>
 // 讀取 data.json（由 GitHub Actions 每天自動產生），把數字填進頁面。
@@ -665,6 +766,125 @@
     if (el) el.textContent = text;
   }
 
+  // 「市場多空立場比例」：直接數頁面上意見領袖卡片的 class，不用另外抓資料。
+  function computeStanceRatio() {
+    const cards = document.querySelectorAll(".card-grid .card");
+    let bull = 0, neutral = 0, bear = 0;
+    cards.forEach((c) => {
+      if (c.classList.contains("bull")) bull++;
+      else if (c.classList.contains("neutral")) neutral++;
+      else if (c.classList.contains("bear")) bear++;
+    });
+    const total = bull + neutral + bear;
+    if (total === 0) return;
+    [["ratioSegBull", bull, "看多"], ["ratioSegNeutral", neutral, "中立"], ["ratioSegBear", bear, "看空"]].forEach(([id, n, label]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.flex = n;
+      el.style.display = n > 0 ? "flex" : "none";
+      el.textContent = `${label} ${n}`;
+    });
+    set("ratioLegendBull", bull);
+    set("ratioLegendNeutral", neutral);
+    set("ratioLegendBear", bear);
+    set("ratioSub", `依 ${total} 位意見領袖卡片自動統計`);
+  }
+  computeStanceRatio();
+
+
+  // 白話說明：全部依「實際數字」用固定樣板句組成（不使用 AI 生成），
+  // 數字漲跌方向不同，句子就跟著變，不會再出現「寫死收黑」這類與數字打架的說法。
+  function setHTML(id, html) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
+  function usIndexSentence(name, p) {
+    if (p == null) return "";
+    const a = Math.abs(p);
+    let s;
+    if (a < 0.3) s = `${name}最近一個交易日幾乎持平（${fmtPct(p)}），對台股開盤影響不大。`;
+    else if (p > 0) s = `${name}最近一個交易日上漲 ${a}%，美股氣氛偏樂觀，通常是台股開盤的正面參考。`;
+    else s = `${name}最近一個交易日下跌 ${a}%，美股氣氛偏謹慎，台股開盤容易受到壓力。`;
+    if (a >= 2) s += "單日漲跌超過 2% 屬於較大的波動，要特別留意。";
+    return s;
+  }
+  function renderExplains(data) {
+    const W = "<b>白話：</b>";
+    const on = data.overnight || {};
+    const flow = data.institutional_flow || {};
+    const tech = data.technical || {};
+    const fut = data.taifex_day || {};
+
+    if (on.dow_pct != null)
+      setHTML("dowExplain", W + "美國傳統大型公司股票的平均表現。" + usIndexSentence("道瓊", on.dow_pct));
+    if (on.nasdaq_pct != null)
+      setHTML("nasdaqExplain", W + "美國科技股為主的指數，台積電、聯發科這類科技股常跟它連動。" + usIndexSentence("那斯達克", on.nasdaq_pct) + (on.nasdaq_pct <= -0.3 ? "台股電子股開盤要多留意。" : ""));
+
+    if (fut.last != null) {
+      let s = `台指期是用加權指數做出來的期貨，日盤收盤價通常和加權指數只差一點點。`;
+      if (fut.change_pct != null) {
+        const a = Math.abs(fut.change_pct);
+        s += fut.change_pct > 0 ? `當天上漲 ${a}%（相對前一日結算價）。` : fut.change_pct < 0 ? `當天下跌 ${a}%（相對前一日結算價）。` : "當天幾乎持平。";
+      }
+      s += "這是已經收完的日盤，不是晚上的夜盤。";
+      setHTML("nightExplain", W + s);
+    }
+
+    if (flow.foreign != null) {
+      const a = Math.abs(flow.foreign);
+      setHTML("foreignFlowExplain", W + (flow.foreign < 0
+        ? `外資最近一個已公布交易日賣超 ${a} 億。外資資金量最大，持續賣超時，大盤上檔容易有壓力。`
+        : `外資最近一個已公布交易日買超 ${a} 億。外資資金量最大，持續買超通常代表資金流入，對大盤是支撐。`) + "（證交所收盤後才公布，早上看到的是前一個交易日的數字。）");
+    }
+    if (flow.trust != null) {
+      const a = Math.abs(flow.trust);
+      setHTML("trustExplain", W + (flow.trust < 0
+        ? `投信（國內基金）賣超 ${a} 億，代表本土法人偏向調節。`
+        : `投信（國內基金）買超 ${a} 億，代表本土法人偏向加碼。`) + "投信常集中買少數股票，對中小型股影響較大。");
+    }
+    if (flow.dealer != null) {
+      const a = Math.abs(flow.dealer);
+      setHTML("dealerExplain", W + `自營商${flow.dealer < 0 ? "賣超" : "買超"} ${a} 億（僅含自行買賣、不含避險部位）。動作通常較短線，參考性比外資、投信低一些。`);
+    }
+
+    if (tech.rsi14 != null) {
+      const r = tech.rsi14;
+      setHTML("rsiExplain", W + (r >= 70
+        ? `RSI ${r}，進入 70 以上的過熱區，短線漲多、可能回檔，所以亮紅燈。`
+        : r <= 30
+        ? `RSI ${r}，掉到 30 以下的超跌區，短線跌多、可能止跌反彈，也亮紅燈（紅燈代表進入極端區）。`
+        : `RSI ${r}，落在 30~70 的中間區，沒有明顯過熱或超跌，所以亮黃燈。`) + "（由程式依近 6 個月日線自行計算，和看盤軟體可能差幾點。）");
+    }
+    if (tech.k != null && tech.d != null) {
+      const k = tech.k, d = tech.d;
+      let s = k > d ? `K（${k}）在 D（${d}）之上，短線偏強，亮綠燈。` : `K（${k}）在 D（${d}）之下，短線偏弱，亮紅燈。`;
+      if (k <= 20) s += "K 值在 20 以下的低檔區，容易出現超跌反彈，但低檔也可能持續很久，不是保證反彈。";
+      else if (k >= 80) s += "K 值在 80 以上的高檔區，漲多容易回檔，但強勢股也可能在高檔持續。";
+      setHTML("kdExplain", W + s);
+    }
+    if (tech.bias20 != null) {
+      const b = tech.bias20, a = Math.abs(b);
+      let s = b === 0 ? "股價剛好在 20 日均線上。" : `股價在 20 日均線${b > 0 ? "上方" : "下方"} ${a}%。`;
+      s += a >= 5
+        ? `差距達 5% 以上，短線漲跌偏快，容易出現${b > 0 ? "拉回" : "反彈"}修正，所以亮紅燈。`
+        : "差距在 5% 以內，沒有明顯過快，亮黃燈。";
+      setHTML("biasExplain", W + s);
+    }
+  }
+
+  // 若資料是台股盤中（週一到五 09:00~13:30，台北時間）產生的，股價就是盤中即時價，不是收盤價，要明講。
+  function intradayWarning(updatedAt) {
+    const u = new Date(updatedAt);
+    if (isNaN(u)) return "";
+    const tw = new Date(u.getTime() + 8 * 3600 * 1000);
+    const day = tw.getUTCDay(), mins = tw.getUTCHours() * 60 + tw.getUTCMinutes();
+    if (day >= 1 && day <= 5 && mins >= 9 * 60 && mins < 13 * 60 + 30) {
+      const hh = String(tw.getUTCHours()).padStart(2, "0"), mm = String(tw.getUTCMinutes()).padStart(2, "0");
+      return `<br><strong>⚠ 這批資料產生於台北時間 ${hh}:${mm}（台股盤中）：</strong>台積電、聯發科、加權指數與技術指標是盤中即時價，不是收盤價。`;
+    }
+    return "";
+  }
+
   // 「當前作戰戰情」：完全用樣板句型代入真實數字組成，不使用 AI 生成文字，
   // 避免任何解讀性錯誤——只是把已經抓到的數字組成一句話。
   let briefData = null;
@@ -687,10 +907,10 @@
     const parts = [];
 
     if (flow.foreign != null) {
-      parts.push(`外資今日${flow.foreign >= 0 ? "買超" : "賣超"} ${Math.abs(flow.foreign)} 億`);
+      parts.push(`外資最近一個已公布交易日${flow.foreign >= 0 ? "買超" : "賣超"} ${Math.abs(flow.foreign)} 億`);
     }
     if (tf.taiex_close != null) {
-      parts.push(`加權指數收在 ${fmtNum(tf.taiex_close, 0)} 點`);
+      parts.push(`加權指數最新報 ${fmtNum(tf.taiex_close, 0)} 點`);
     }
     if (macro.us10y_yield != null) {
       parts.push(`10年期美債殖利率 ${macro.us10y_yield}%`);
@@ -770,17 +990,21 @@
         setLight(document.getElementById("biasLight"), Math.abs(tech.bias20) >= 5 ? "red" : "yellow");
       }
 
-      // 台指期夜盤
-      const night = data.taifex_night || {};
-      if (night.last != null) {
-        const chg = night.change_pct != null ? ` (${night.change_pct > 0 ? "+" : ""}${night.change_pct}%)` : "";
-        set("taifexNight", fmtNum(night.last, 0) + chg);
-        set("taifexNightNote", "臺股期貨(TX)盤後時段");
+      // 台指期日盤收盤（期交所官方資料，公布日期為最近一個已收盤的交易日）
+      const fut = data.taifex_day || {};
+      if (fut.last != null) {
+        const chg = fut.change_pct != null ? ` (${fut.change_pct > 0 ? "+" : ""}${fut.change_pct}%)` : "";
+        set("taifexNight", fmtNum(fut.last, 0) + chg);
+        const ds = String(fut.date || "");
+        const dl = /^\d{8}$/.test(ds) ? `${+ds.slice(4, 6)}/${+ds.slice(6, 8)} ` : "";
+        set("taifexNightNote", `${dl}日盤收盤 · 臺股期貨(TX)近月`);
       } else {
         set("taifexNight", "—");
-        set("taifexNightNote", "暫無盤後資料");
+        set("taifexNightNote", "暫無台指期資料");
       }
 
+      renderExplains(data);
+      if (notice && data.updated_at) notice.innerHTML += intradayWarning(data.updated_at);
       briefData = data;
       renderBrief();
     })
@@ -816,6 +1040,13 @@
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           a.textContent = item.title;
+          const dt = item.published ? new Date(item.published) : null;
+          if (dt && !isNaN(dt)) {
+            const m = document.createElement("span");
+            m.className = "news-meta";
+            m.textContent = " · " + dt.getFullYear() + "/" + (dt.getMonth() + 1) + "/" + dt.getDate();
+            a.appendChild(m);
+          }
           el.appendChild(a);
         });
       });
@@ -826,7 +1057,17 @@
         const person = people[key];
         if (!el || !person || !person.news || person.news.length === 0) return;
         const latest = person.news[0];
-        el.innerHTML = `<b>最新消息：</b><a href="${latest.link}" target="_blank" rel="noopener noreferrer">${latest.title}</a>`;
+        if (el.querySelector(".news-line")) return;
+        const line = document.createElement("div");
+        line.className = "news-line";
+        line.style.marginTop = "6px";
+        const b = document.createElement("b");
+        b.textContent = "最新消息：";
+        const a = document.createElement("a");
+        a.href = latest.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = latest.title;
+        line.appendChild(b); line.appendChild(a);
+        el.appendChild(line);
       }
       fillStockNews("tsmcNewsSlot", "tsmc_news");
       fillStockNews("mtkNewsSlot", "mtk_news");
@@ -844,7 +1085,9 @@
     })
     .then((data) => {
       const list = document.getElementById("calendarList");
-      const events = data.events || [];
+      const now = new Date();
+      const todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      const events = (data.events || []).filter((ev) => ev.date >= todayStr);
       if (!list || events.length === 0) return;
       list.innerHTML = "";
       const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
@@ -867,6 +1110,7 @@
         list.appendChild(row);
       });
 
+      if (!fomcShown) set("fomcNext", "尚未公布");
       briefEvents = events;
       renderBrief();
     })
