@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-11T03:43:04.306152Z",
+  "updated_at": "2026-12-11T13:22:50.127771Z",
   "overnight": {
     "dow_pct": -3.13,
     "nasdaq_pct": -3.03,
-    "usdtwd": 33.07
+    "usdtwd": 33.06
   },
   "taiwan_focus": {
-    "tsmc_close": 2015.0,
-    "mtk_close": 3535.0,
-    "taiex_close": 36952.0
+    "tsmc_close": 2010.0,
+    "mtk_close": 3485.0,
+    "taiex_close": 36814.0
   },
   "institutional_flow": {
-    "foreign": -82.98,
-    "trust": 18.43,
-    "dealer": -8.79
+    "foreign": -501.88,
+    "trust": -97.16,
+    "dealer": -75.78
   },
   "technical": {
-    "rsi14": 50.5,
-    "k": 19.9,
-    "d": 36.3,
-    "bias20": -6.29
+    "rsi14": 50.0,
+    "k": 19.2,
+    "d": 36.1,
+    "bias20": -6.62
   },
   "macro": {
     "us10y_yield": 4.92,
@@ -96,7 +96,6 @@
     "change": -1273.0,
     "change_pct": -3.27,
     "sources": [
-      "期交所即時",
       "期交所CSV",
       "新聞推算"
     ],
@@ -105,13 +104,13 @@
   "taifex_night_debug": {
     "mis": {
       "raw": {
-        "last": 37695.0,
-        "change": -1273.0,
-        "ref": 38968.0,
-        "stamp": "20261210 045959",
+        "last": 36829.0,
+        "change": 307.0,
+        "ref": 36522.0,
+        "stamp": "20261211 212243",
         "symbol": "TXFL6-M"
       },
-      "base_ok": true
+      "base_ok": false
     },
     "csv": {
       "raw": {
@@ -131,7 +130,7 @@
         "change": -1273.0,
         "count": 12,
         "titles": [
-          "【盤前】AI融資警報美股崩跌！台指夜盤殺1273點 台股今恐不妙 - Yahoo新聞",
+          "台指期夜盤急殺逾1200點！美股四大指數仍重挫 專家嘆：都給華爾街玩就好了 - Yahoo股市",
           "3萬8沒了！台指夜盤狂殺1273點原因曝台股不妙？老手急喊「再撐4天」：拋救命2招 - 上市櫃 - 旺得富理財網",
           "快新聞／美股大跌！台指期夜盤狂瀉1273點 台積電期貨下殺 - 民視新聞網",
           "美國11月CPI高於預期，台指期夜盤重挫1,273點-CMoney研究員發文 - CMoney投資網誌"
