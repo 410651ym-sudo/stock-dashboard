@@ -112,6 +112,28 @@ def extract_tx_night_session(rows):
     return None
 
 
+def list_tx_day_rows(rows):
+    """列出所有「臺股期貨(TX)一般(日盤)時段」的資料列"""
+    return [
+        row for row in rows
+        if (row.get("Contract") or "").strip() == "TX"
+        and (row.get("TradingSession") or "").strip() in ("一般", "一般交易時段", "REGULAR")
+    ]
+
+
+def extract_tx_day_session(rows):
+    """台指期日盤收盤：排除跨月價差單，取單一月份中最近月份、且有有效最後成交價(Last)的那一筆。"""
+    candidates = list_tx_day_rows(rows)
+    if not candidates:
+        return None
+    monthly = [r for r in candidates if re.fullmatch(r"\d{6}", contract_month(r))]
+    pool = sorted(monthly or candidates, key=lambda r: contract_month(r))
+    for row in pool:
+        if parse_num(row.get("Last")) is not None:
+            return row
+    return None
+
+
 def describe_night_row(row, all_rows=None):
     """把挑到的那一筆原始內容記下來，寫進 data.json 的 taifex_night_debug，方便事後檢查。"""
     info = {}
@@ -225,18 +247,19 @@ def main():
     inst = safe(fetch_twse_institutional, {}, "三大法人買賣超")
 
     fut_rows = safe(fetch_taifex_futures_daily, [], "期交所期貨行情")
-    night_session = safe(lambda: extract_tx_night_session(fut_rows), None, "台指期夜盤")
-    night_debug = describe_night_row(night_session, list_tx_night_rows(fut_rows))
-    if night_session is None:
-        print("[警告] 找不到台指期(TX)盤後資料，可能是收盤時段還沒有夜盤資料，或欄位名稱有異動")
+    day_row = safe(lambda: extract_tx_day_session(fut_rows), None, "台指期日盤")
+    day_debug = describe_night_row(day_row, list_tx_day_rows(fut_rows))
+    if day_row is None:
+        print("[警告] 找不到台指期(TX)日盤資料，可能是欄位名稱有異動或尚未公布")
     else:
-        # 合理性檢查：期貨和加權指數正常只差 1% 內，差超過 5% 就視為抓錯，寧可不顯示也不顯示錯的。
-        night_last = parse_num(night_session.get("Last"))
-        ref = closes[-1] if closes else None
-        if night_last is not None and ref and abs(night_last / ref - 1) > 0.05:
-            print(f"[警告] 夜盤價 {night_last} 與加權指數 {ref} 相差超過 5%，判定異常，先不顯示夜盤。")
-            night_debug["rejected"] = "與加權指數相差超過 5%"
-            night_session = None
+        # 合理性檢查：台指期和加權指數正常只差 1% 內。
+        # 早上執行時最後一根加權指數可能是盤中價，所以同時跟最後兩根收盤比，只要有一個接近就算合理。
+        fut_last = parse_num(day_row.get("Last"))
+        refs = [c for c in closes[-2:] if c]
+        if fut_last is not None and refs and min(abs(fut_last / c - 1) for c in refs) > 0.05:
+            print(f"[警告] 台指期 {fut_last} 與加權指數 {refs} 相差超過 5%，判定異常，先不顯示。")
+            day_debug["rejected"] = "與加權指數相差超過 5%"
+            day_row = None
 
     y10 = safe(lambda: fetch_fred_latest("DGS10"), None, "10年期美債殖利率")
     wti = safe(lambda: fetch_fred_latest("DCOILWTICO"), None, "WTI原油")
@@ -268,11 +291,13 @@ def main():
             "us10y_yield": y10,
             "wti_price": wti,
         },
-        "taifex_night": {
-            "last": parse_num(night_session.get("Last")) if night_session else None,
-            "change_pct": parse_num(night_session.get("%")) if night_session else None,
+        "taifex_day": {
+            "date": day_row.get("Date") if day_row else None,
+            "last": parse_num(day_row.get("Last")) if day_row else None,
+            "change": parse_num(day_row.get("Change")) if day_row else None,
+            "change_pct": parse_num(day_row.get("%")) if day_row else None,
         },
-        "taifex_night_debug": night_debug,
+        "taifex_day_debug": day_debug,
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
