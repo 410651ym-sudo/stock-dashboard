@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T02:51:25.531271Z",
+  "updated_at": "2026-12-11T03:08:14.783118Z",
   "overnight": {
     "dow_pct": -3.13,
     "nasdaq_pct": -3.03,
@@ -7,8 +7,8 @@
   },
   "taiwan_focus": {
     "tsmc_close": 2005.0,
-    "mtk_close": 3505.0,
-    "taiex_close": 36795.0
+    "mtk_close": 3525.0,
+    "taiex_close": 36825.0
   },
   "institutional_flow": {
     "foreign": -82.98,
@@ -16,17 +16,72 @@
     "dealer": -8.79
   },
   "technical": {
-    "rsi14": 49.9,
-    "k": 19.0,
-    "d": 36.0,
-    "bias20": -6.67
+    "rsi14": 50.0,
+    "k": 19.2,
+    "d": 36.1,
+    "bias20": -6.59
   },
   "macro": {
     "us10y_yield": 4.92,
     "wti_price": 84.21
   },
   "taifex_night": {
-    "last": 39695.0,
-    "change_pct": 2.77
+    "last": null,
+    "change_pct": null
+  },
+  "taifex_night_debug": {
+    "date": "20261210",
+    "contract_month": "202612",
+    "session": "盤後",
+    "last": "39695",
+    "change": "1071",
+    "pct": "2.77%",
+    "volume": "48538",
+    "settlement": "NULL",
+    "tx_night_rows": [
+      {
+        "month": "202612",
+        "last": "39695",
+        "volume": "48538",
+        "date": "20261210"
+      },
+      {
+        "month": "202701",
+        "last": "39807",
+        "volume": "486",
+        "date": "20261210"
+      },
+      {
+        "month": "202702",
+        "last": "39568",
+        "volume": "26",
+        "date": "20261210"
+      },
+      {
+        "month": "202703",
+        "last": "39121",
+        "volume": "14",
+        "date": "20261210"
+      },
+      {
+        "month": "202706",
+        "last": "39705",
+        "volume": "8",
+        "date": "20261210"
+      },
+      {
+        "month": "202709",
+        "last": "39500",
+        "volume": "2",
+        "date": "20261210"
+      },
+      {
+        "month": "202612/202701",
+        "last": "134",
+        "volume": "81",
+        "date": "20261210"
+      }
+    ],
+    "rejected": "與加權指數相差超過 5%"
   }
 }
