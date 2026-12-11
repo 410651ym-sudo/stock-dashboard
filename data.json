@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T03:08:14.783118Z",
+  "updated_at": "2026-12-11T03:16:49.299181Z",
   "overnight": {
     "dow_pct": -3.13,
     "nasdaq_pct": -3.03,
-    "usdtwd": 33.09
+    "usdtwd": 33.08
   },
   "taiwan_focus": {
-    "tsmc_close": 2005.0,
-    "mtk_close": 3525.0,
-    "taiex_close": 36825.0
+    "tsmc_close": 2010.0,
+    "mtk_close": 3535.0,
+    "taiex_close": 36876.0
   },
   "institutional_flow": {
     "foreign": -82.98,
@@ -16,72 +16,79 @@
     "dealer": -8.79
   },
   "technical": {
-    "rsi14": 50.0,
-    "k": 19.2,
-    "d": 36.1,
-    "bias20": -6.59
+    "rsi14": 50.2,
+    "k": 19.5,
+    "d": 36.2,
+    "bias20": -6.47
   },
   "macro": {
     "us10y_yield": 4.92,
     "wti_price": 84.21
   },
-  "taifex_night": {
-    "last": null,
-    "change_pct": null
+  "taifex_day": {
+    "date": "20261210",
+    "last": 38930.0,
+    "change": 306.0,
+    "change_pct": 0.79
   },
-  "taifex_night_debug": {
+  "taifex_day_debug": {
     "date": "20261210",
     "contract_month": "202612",
-    "session": "盤後",
-    "last": "39695",
-    "change": "1071",
-    "pct": "2.77%",
-    "volume": "48538",
-    "settlement": "NULL",
+    "session": "一般",
+    "last": "38930",
+    "change": "306",
+    "pct": "0.79%",
+    "volume": "61374",
+    "settlement": "38968",
     "tx_night_rows": [
       {
         "month": "202612",
-        "last": "39695",
-        "volume": "48538",
+        "last": "38930",
+        "volume": "61374",
         "date": "20261210"
       },
       {
         "month": "202701",
-        "last": "39807",
-        "volume": "486",
+        "last": "39080",
+        "volume": "3811",
         "date": "20261210"
       },
       {
         "month": "202702",
-        "last": "39568",
-        "volume": "26",
+        "last": "39400",
+        "volume": "15",
         "date": "20261210"
       },
       {
         "month": "202703",
-        "last": "39121",
-        "volume": "14",
+        "last": "39318",
+        "volume": "33",
         "date": "20261210"
       },
       {
         "month": "202706",
-        "last": "39705",
-        "volume": "8",
+        "last": "39700",
+        "volume": "1",
         "date": "20261210"
       },
       {
         "month": "202709",
-        "last": "39500",
-        "volume": "2",
+        "last": "39772",
+        "volume": "1",
         "date": "20261210"
       },
       {
         "month": "202612/202701",
-        "last": "134",
-        "volume": "81",
+        "last": "150",
+        "volume": "1543",
+        "date": "20261210"
+      },
+      {
+        "month": "202612/202702",
+        "last": "260",
+        "volume": "5",
         "date": "20261210"
       }
-    ],
-    "rejected": "與加權指數相差超過 5%"
+    ]
   }
 }
