@@ -267,10 +267,10 @@
       <div class="explain" id="nasdaqExplain"><b>白話：</b>美國科技股為主的指數，台積電、聯發科這類科技股常跟它連動。</div>
     </div>
     <div class="ticker-cell">
-      <div class="label">台指期（日盤收盤）</div>
+      <div class="label" id="taifexLabel">台指期夜盤</div>
       <div class="value" id="taifexNight">—</div>
       <div class="note" id="taifexNightNote">臺股期貨(TX)近月合約</div>
-      <div class="explain" id="nightExplain"><b>白話：</b>台指期是用加權指數做出來的期貨，日盤收盤價通常和加權指數只差一點點，可以看出市場對後市偏樂觀還是保守。</div>
+      <div class="explain" id="nightExplain"><b>白話：</b>台指期是用加權指數做出來的期貨。夜盤是台股收盤後到清晨 5 點的交易，可以先看出台股開盤偏強還是偏弱。</div>
     </div>
     <div class="ticker-cell">
       <div class="label">美元/台幣</div>
@@ -820,13 +820,24 @@
     if (on.nasdaq_pct != null)
       setHTML("nasdaqExplain", W + "美國科技股為主的指數，台積電、聯發科這類科技股常跟它連動。" + usIndexSentence("那斯達克", on.nasdaq_pct) + (on.nasdaq_pct <= -0.3 ? "台股電子股開盤要多留意。" : ""));
 
-    if (fut.last != null) {
+    const night = data.taifex_night || {};
+    if (night.last != null) {
+      let s = "台指期是用加權指數做出來的期貨。夜盤是台股收盤後到清晨 5 點的交易，可以先看出台股今天開盤偏強還是偏弱。";
+      if (night.change != null) {
+        const a = Math.abs(night.change);
+        s += night.change > 0 ? `昨晚夜盤上漲 ${a} 點` : night.change < 0 ? `昨晚夜盤下跌 ${a} 點` : "昨晚夜盤幾乎持平";
+        if (night.change_pct != null) s += `（${Math.abs(night.change_pct)}%）`;
+        s += "，";
+        s += night.change_pct != null && Math.abs(night.change_pct) >= 2 ? "幅度不小，今天開盤要特別留意。" : "幅度不大。";
+      }
+      setHTML("nightExplain", W + s);
+    } else if (fut.last != null) {
       let s = `台指期是用加權指數做出來的期貨，日盤收盤價通常和加權指數只差一點點。`;
       if (fut.change_pct != null) {
         const a = Math.abs(fut.change_pct);
         s += fut.change_pct > 0 ? `當天上漲 ${a}%（相對前一日結算價）。` : fut.change_pct < 0 ? `當天下跌 ${a}%（相對前一日結算價）。` : "當天幾乎持平。";
       }
-      s += "這是已經收完的日盤，不是晚上的夜盤。";
+      s += "這是已經收完的日盤，不是晚上的夜盤；夜盤資料目前抓不到。";
       setHTML("nightExplain", W + s);
     }
 
@@ -990,14 +1001,24 @@
         setLight(document.getElementById("biasLight"), Math.abs(tech.bias20) >= 5 ? "red" : "yellow");
       }
 
-      // 台指期日盤收盤（期交所官方資料，公布日期為最近一個已收盤的交易日）
+      // 台指期：優先顯示昨晚夜盤（多來源交叉核對），抓不到才退回日盤收盤
+      const night = data.taifex_night || {};
       const fut = data.taifex_day || {};
-      if (fut.last != null) {
+      if (night.last != null) {
+        const chg = night.change_pct != null ? ` (${night.change_pct > 0 ? "+" : ""}${night.change_pct}%)` : "";
+        set("taifexLabel", "台指期夜盤");
+        set("taifexNight", fmtNum(night.last, 0) + chg);
+        const n = (night.sources || []).length;
+        set("taifexNightNote", night.confidence === "confirmed"
+          ? `昨晚夜盤收盤 · ${n} 個來源核對一致`
+          : "昨晚夜盤收盤 · 單一來源（尚未交叉核對）");
+      } else if (fut.last != null) {
         const chg = fut.change_pct != null ? ` (${fut.change_pct > 0 ? "+" : ""}${fut.change_pct}%)` : "";
+        set("taifexLabel", "台指期（日盤收盤）");
         set("taifexNight", fmtNum(fut.last, 0) + chg);
         const ds = String(fut.date || "");
         const dl = /^\d{8}$/.test(ds) ? `${+ds.slice(4, 6)}/${+ds.slice(6, 8)} ` : "";
-        set("taifexNightNote", `${dl}日盤收盤 · 臺股期貨(TX)近月`);
+        set("taifexNightNote", `夜盤暫時抓不到 · 改顯示 ${dl}日盤收盤`);
       } else {
         set("taifexNight", "—");
         set("taifexNightNote", "暫無台指期資料");
