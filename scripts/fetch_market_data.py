@@ -16,6 +16,7 @@ import io
 import json
 import datetime
 import statistics
+import re
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (dashboard-bot)"}
 
@@ -72,19 +73,65 @@ def parse_num(s):
         return None
 
 
-def extract_tx_night_session(rows):
-    """從全部期貨資料中，篩選出「臺股期貨(TX)」的盤後(夜盤)那一筆
-    如果同時有多個到期月份，取成交量最大的（通常是近月主力合約）
-    """
-    candidates = [
+def contract_month(row):
+    """取出契約月份，例如 '202612'。欄位名稱各版本可能略有不同，所以多找幾種。"""
+    for key in ("ContractMonth(s)", "ContractMonth", "ContractMonths"):
+        if row.get(key) not in (None, ""):
+            return str(row.get(key)).strip()
+    for key, val in row.items():
+        if "Month" in key and val not in (None, ""):
+            return str(val).strip()
+    return ""
+
+
+def list_tx_night_rows(rows):
+    """列出所有「臺股期貨(TX)盤後時段」的資料列（除錯與挑選用）"""
+    return [
         row for row in rows
-        if row.get("Contract", "").strip() == "TX"
+        if (row.get("Contract") or "").strip() == "TX"
         and "盤後" in (row.get("TradingSession") or "")
     ]
+
+
+def extract_tx_night_session(rows):
+    """從全部期貨資料中，篩選出「臺股期貨(TX)」的盤後(夜盤)那一筆。
+    規則：
+    1. 排除跨月價差單（契約月份像 202612/202701），它們的價格不是指數點位。
+    2. 只留單一月份（6 位數字）的合約，取「最近月份」（台指期主力合約）。
+    3. 該筆必須有有效的最後成交價（Last）。
+    """
+    candidates = list_tx_night_rows(rows)
     if not candidates:
         return None
-    candidates.sort(key=lambda row: parse_num(row.get("Volume")) or 0, reverse=True)
-    return candidates[0]
+    monthly = [r for r in candidates if re.fullmatch(r"\d{6}", contract_month(r))]
+    pool = monthly or candidates
+    pool = sorted(pool, key=lambda r: contract_month(r))
+    for row in pool:
+        if parse_num(row.get("Last")) is not None:
+            return row
+    return None
+
+
+def describe_night_row(row, all_rows=None):
+    """把挑到的那一筆原始內容記下來，寫進 data.json 的 taifex_night_debug，方便事後檢查。"""
+    info = {}
+    if row:
+        info = {
+            "date": row.get("Date"),
+            "contract_month": contract_month(row),
+            "session": row.get("TradingSession"),
+            "last": row.get("Last"),
+            "change": row.get("Change"),
+            "pct": row.get("%"),
+            "volume": row.get("Volume"),
+            "settlement": row.get("SettlementPrice"),
+        }
+    if all_rows is not None:
+        info["tx_night_rows"] = [
+            {"month": contract_month(r), "last": r.get("Last"), "volume": r.get("Volume"), "date": r.get("Date")}
+            for r in all_rows[:8]
+        ]
+    return info
 
 
 def fetch_twse_institutional():
@@ -177,13 +224,19 @@ def main():
 
     inst = safe(fetch_twse_institutional, {}, "三大法人買賣超")
 
-    night_session = safe(
-        lambda: extract_tx_night_session(fetch_taifex_futures_daily()),
-        None,
-        "台指期夜盤",
-    )
+    fut_rows = safe(fetch_taifex_futures_daily, [], "期交所期貨行情")
+    night_session = safe(lambda: extract_tx_night_session(fut_rows), None, "台指期夜盤")
+    night_debug = describe_night_row(night_session, list_tx_night_rows(fut_rows))
     if night_session is None:
         print("[警告] 找不到台指期(TX)盤後資料，可能是收盤時段還沒有夜盤資料，或欄位名稱有異動")
+    else:
+        # 合理性檢查：期貨和加權指數正常只差 1% 內，差超過 5% 就視為抓錯，寧可不顯示也不顯示錯的。
+        night_last = parse_num(night_session.get("Last"))
+        ref = closes[-1] if closes else None
+        if night_last is not None and ref and abs(night_last / ref - 1) > 0.05:
+            print(f"[警告] 夜盤價 {night_last} 與加權指數 {ref} 相差超過 5%，判定異常，先不顯示夜盤。")
+            night_debug["rejected"] = "與加權指數相差超過 5%"
+            night_session = None
 
     y10 = safe(lambda: fetch_fred_latest("DGS10"), None, "10年期美債殖利率")
     wti = safe(lambda: fetch_fred_latest("DCOILWTICO"), None, "WTI原油")
@@ -219,6 +272,7 @@ def main():
             "last": parse_num(night_session.get("Last")) if night_session else None,
             "change_pct": parse_num(night_session.get("%")) if night_session else None,
         },
+        "taifex_night_debug": night_debug,
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
