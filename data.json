@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-11T13:22:50.127771Z",
+  "updated_at": "2026-12-12T13:27:56.986765Z",
   "overnight": {
-    "dow_pct": -3.13,
-    "nasdaq_pct": -3.03,
-    "usdtwd": 33.06
+    "dow_pct": -0.31,
+    "nasdaq_pct": 1.09,
+    "usdtwd": 33.04
   },
   "taiwan_focus": {
     "tsmc_close": 2010.0,
@@ -22,81 +22,81 @@
     "bias20": -6.62
   },
   "macro": {
-    "us10y_yield": 4.92,
+    "us10y_yield": 4.93,
     "wti_price": 84.21
   },
   "taifex_day": {
-    "date": "20261210",
-    "last": 38930.0,
-    "change": 306.0,
-    "change_pct": 0.79
+    "date": "20261211",
+    "last": 36554.0,
+    "change": -2414.0,
+    "change_pct": -6.19
   },
   "taifex_day_debug": {
-    "date": "20261210",
+    "date": "20261211",
     "contract_month": "202612",
     "session": "一般",
-    "last": "38930",
-    "change": "306",
-    "pct": "0.79%",
-    "volume": "61374",
-    "settlement": "38968",
+    "last": "36554",
+    "change": "-2414",
+    "pct": "-6.19%",
+    "volume": "94863",
+    "settlement": "36522",
     "tx_night_rows": [
       {
         "month": "202612",
-        "last": "38930",
-        "volume": "61374",
-        "date": "20261210"
+        "last": "36554",
+        "volume": "94863",
+        "date": "20261211"
       },
       {
         "month": "202701",
-        "last": "39080",
-        "volume": "3811",
-        "date": "20261210"
+        "last": "36684",
+        "volume": "13077",
+        "date": "20261211"
       },
       {
         "month": "202702",
-        "last": "39400",
-        "volume": "15",
-        "date": "20261210"
+        "last": "36794",
+        "volume": "48",
+        "date": "20261211"
       },
       {
         "month": "202703",
-        "last": "39318",
-        "volume": "33",
-        "date": "20261210"
+        "last": "36887",
+        "volume": "43",
+        "date": "20261211"
       },
       {
         "month": "202706",
-        "last": "39700",
-        "volume": "1",
-        "date": "20261210"
+        "last": "39604",
+        "volume": "7",
+        "date": "20261211"
       },
       {
         "month": "202709",
-        "last": "39772",
-        "volume": "1",
-        "date": "20261210"
+        "last": "37362",
+        "volume": "8",
+        "date": "20261211"
       },
       {
         "month": "202612/202701",
-        "last": "150",
-        "volume": "1543",
-        "date": "20261210"
+        "last": "153",
+        "volume": "8046",
+        "date": "20261211"
       },
       {
         "month": "202612/202702",
-        "last": "260",
-        "volume": "5",
-        "date": "20261210"
+        "last": "265",
+        "volume": "2",
+        "date": "20261211"
       }
     ]
   },
   "taifex_night": {
-    "last": 37695.0,
-    "change": -1273.0,
-    "change_pct": -3.27,
+    "last": 37301.0,
+    "change": 779.0,
+    "change_pct": 2.13,
     "sources": [
-      "期交所CSV",
+      "期交所即時",
       "新聞推算"
     ],
     "confidence": "confirmed"
@@ -104,13 +104,13 @@
   "taifex_night_debug": {
     "mis": {
       "raw": {
-        "last": 36829.0,
-        "change": 307.0,
+        "last": 37301.0,
+        "change": 779.0,
         "ref": 36522.0,
-        "stamp": "20261211 212243",
+        "stamp": "20261211 045955",
         "symbol": "TXFL6-M"
       },
-      "base_ok": false
+      "base_ok": true
     },
     "csv": {
       "raw": {
@@ -119,25 +119,25 @@
         "date": "20261211",
         "month": "202612"
       },
-      "fresh": true,
-      "base_ok": true
+      "fresh": false,
+      "base_ok": false
     },
     "yahoo": {
       "error": "Yahoo 頁面找不到夜盤報價"
     },
     "news": {
       "raw": {
-        "change": -1273.0,
-        "count": 12,
+        "change": 779.0,
+        "count": 3,
         "titles": [
-          "台指期夜盤急殺逾1200點！美股四大指數仍重挫 專家嘆：都給華爾街玩就好了 - Yahoo股市",
-          "3萬8沒了！台指夜盤狂殺1273點原因曝台股不妙？老手急喊「再撐4天」：拋救命2招 - 上市櫃 - 旺得富理財網",
-          "快新聞／美股大跌！台指期夜盤狂瀉1273點 台積電期貨下殺 - 民視新聞網",
-          "美國11月CPI高於預期，台指期夜盤重挫1,273點-CMoney研究員發文 - CMoney投資網誌"
+          "科技股止血！美股費半強彈　台指期夜盤漲779點 - ETtoday財經雲",
+          "快新聞／星期一大反彈？費半狂噴4.24% 台指期夜盤暴漲779點 - 民視財經網",
+          "費半狂飆4.24％！博通、美光強勢反攻台指期夜盤大漲779點下週2大AI財報成焦點- 國際 - 旺得富理財網",
+          "快訊／美股3大指數開紅盤！聯準會利率凌晨開　台指期夜盤也漲348點 - 三立新聞"
         ]
       }
     },
     "resolve": "多來源一致",
-    "settle_used": 38968.0
+    "settle_used": 36522.0
   }
 }
