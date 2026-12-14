@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-13T11:23:29.786203Z",
+  "updated_at": "2026-12-14T12:07:04.265956Z",
   "overnight": {
     "dow_pct": -0.31,
     "nasdaq_pct": 1.09,
-    "usdtwd": 33.04
+    "usdtwd": 33.06
   },
   "taiwan_focus": {
-    "tsmc_close": 2010.0,
-    "mtk_close": 3485.0,
-    "taiex_close": 36814.0
+    "tsmc_close": 2050.0,
+    "mtk_close": 3450.0,
+    "taiex_close": 37028.0
   },
   "institutional_flow": {
-    "foreign": -501.88,
-    "trust": -97.16,
-    "dealer": -75.78
+    "foreign": 249.07,
+    "trust": -20.83,
+    "dealer": -3.56
   },
   "technical": {
-    "rsi14": 50.0,
-    "k": 19.2,
-    "d": 36.1,
-    "bias20": -6.62
+    "rsi14": 37.6,
+    "k": 14.4,
+    "d": 28.9,
+    "bias20": -5.6
   },
   "macro": {
     "us10y_yield": 4.93,
@@ -96,30 +96,31 @@
     "change": 779.0,
     "change_pct": 2.13,
     "sources": [
-      "期交所即時"
+      "期交所CSV",
+      "新聞推算"
     ],
-    "confidence": "single"
+    "confidence": "confirmed"
   },
   "taifex_night_debug": {
     "mis": {
       "raw": {
-        "last": 37301.0,
-        "change": 779.0,
-        "ref": 36522.0,
-        "stamp": "20261211 045955",
+        "last": 37160.0,
+        "change": 56.0,
+        "ref": 37104.0,
+        "stamp": "20261214 200651",
         "symbol": "TXFL6-M"
       },
-      "base_ok": true
+      "base_ok": false
     },
     "csv": {
       "raw": {
-        "last": 37695.0,
-        "change": -1273.0,
-        "date": "20261211",
+        "last": 37301.0,
+        "change": 779.0,
+        "date": "20261214",
         "month": "202612"
       },
-      "fresh": false,
-      "base_ok": false
+      "fresh": true,
+      "base_ok": true
     },
     "yahoo": {
       "error": "Yahoo 頁面找不到夜盤報價"
@@ -127,17 +128,16 @@
     "news": {
       "raw": {
         "change": 779.0,
-        "count": 1,
+        "count": 4,
         "titles": [
-          "美股強彈、台指期夜盤大漲779點 週一有望反攻 - 自由財經",
           "【盤前】台指夜盤漲174點！美股全紅那指再創高　台股今再戰歷史新高 - 三立新聞",
-          "【盤前】台指期夜盤漲272點！費半連6紅狂飆2%　台股今有望續攻 - 三立新聞",
-          "【盤前】美股紅盤台股卻有隱憂！台指夜盤跌223點　台股攻防要看這關 - 三立新聞"
+          "美股晶片股跌深強彈，台指期夜盤上漲779點-CMoney研究員發文 - CMoney投資網誌",
+          "台股吹反攻號角？！台指期夜盤大漲779點 台積電ADR漲2% - 鏡新聞",
+          "TWA00 加權指數- 台指期夜盤大漲779點，重返3萬7 - 股市爆料同學會 - CMoney"
         ]
-      },
-      "rejected": "同一漲跌點數的標題少於 2 篇，或缺少結算價"
+      }
     },
-    "resolve": "只有單一來源",
+    "resolve": "多來源一致",
     "settle_used": 36522.0
   }
 }
