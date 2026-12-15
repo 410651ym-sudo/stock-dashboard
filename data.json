@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-14T12:07:04.265956Z",
+  "updated_at": "2026-12-15T18:01:47.070971Z",
   "overnight": {
-    "dow_pct": -0.31,
-    "nasdaq_pct": 1.09,
-    "usdtwd": 33.06
+    "dow_pct": -1.2,
+    "nasdaq_pct": 0.11,
+    "usdtwd": 33.08
   },
   "taiwan_focus": {
     "tsmc_close": 2050.0,
@@ -11,9 +11,9 @@
     "taiex_close": 37028.0
   },
   "institutional_flow": {
-    "foreign": 249.07,
-    "trust": -20.83,
-    "dealer": -3.56
+    "foreign": -89.77,
+    "trust": -198.7,
+    "dealer": 7.19
   },
   "technical": {
     "rsi14": 37.6,
@@ -22,79 +22,79 @@
     "bias20": -5.6
   },
   "macro": {
-    "us10y_yield": 4.93,
+    "us10y_yield": 4.88,
     "wti_price": 84.21
   },
   "taifex_day": {
-    "date": "20261211",
-    "last": 36554.0,
-    "change": -2414.0,
-    "change_pct": -6.19
+    "date": "20261214",
+    "last": 37066.0,
+    "change": 544.0,
+    "change_pct": 1.49
   },
   "taifex_day_debug": {
-    "date": "20261211",
+    "date": "20261214",
     "contract_month": "202612",
     "session": "一般",
-    "last": "36554",
-    "change": "-2414",
-    "pct": "-6.19%",
-    "volume": "94863",
-    "settlement": "36522",
+    "last": "37066",
+    "change": "544",
+    "pct": "1.49%",
+    "volume": "116120",
+    "settlement": "37104",
     "tx_night_rows": [
       {
         "month": "202612",
-        "last": "36554",
-        "volume": "94863",
-        "date": "20261211"
+        "last": "37066",
+        "volume": "116120",
+        "date": "20261214"
       },
       {
         "month": "202701",
-        "last": "36684",
-        "volume": "13077",
-        "date": "20261211"
+        "last": "37235",
+        "volume": "61228",
+        "date": "20261214"
       },
       {
         "month": "202702",
-        "last": "36794",
-        "volume": "48",
-        "date": "20261211"
+        "last": "37305",
+        "volume": "26",
+        "date": "20261214"
       },
       {
         "month": "202703",
-        "last": "36887",
-        "volume": "43",
-        "date": "20261211"
+        "last": "37400",
+        "volume": "55",
+        "date": "20261214"
       },
       {
         "month": "202706",
-        "last": "39604",
-        "volume": "7",
-        "date": "20261211"
+        "last": "37747",
+        "volume": "12",
+        "date": "20261214"
       },
       {
         "month": "202709",
-        "last": "37362",
+        "last": "37585",
         "volume": "8",
-        "date": "20261211"
+        "date": "20261214"
       },
       {
         "month": "202612/202701",
-        "last": "153",
-        "volume": "8046",
-        "date": "20261211"
+        "last": "159",
+        "volume": "50678",
+        "date": "20261214"
       },
       {
         "month": "202612/202702",
-        "last": "265",
-        "volume": "2",
-        "date": "20261211"
+        "last": "246",
+        "volume": "1",
+        "date": "20261214"
       }
     ]
   },
   "taifex_night": {
-    "last": 37301.0,
-    "change": 779.0,
-    "change_pct": 2.13,
+    "last": 36630.0,
+    "change": -474.0,
+    "change_pct": -1.28,
     "sources": [
       "期交所CSV",
       "新聞推算"
@@ -104,19 +104,19 @@
   "taifex_night_debug": {
     "mis": {
       "raw": {
-        "last": 37160.0,
-        "change": 56.0,
-        "ref": 37104.0,
-        "stamp": "20261214 200651",
+        "last": 36098.0,
+        "change": 114.0,
+        "ref": 35984.0,
+        "stamp": "20261215 020132",
         "symbol": "TXFL6-M"
       },
       "base_ok": false
     },
     "csv": {
       "raw": {
-        "last": 37301.0,
-        "change": 779.0,
-        "date": "20261214",
+        "last": 36630.0,
+        "change": -474.0,
+        "date": "20261215",
         "month": "202612"
       },
       "fresh": true,
@@ -127,17 +127,17 @@
     },
     "news": {
       "raw": {
-        "change": 779.0,
-        "count": 4,
+        "change": -474.0,
+        "count": 10,
         "titles": [
-          "【盤前】台指夜盤漲174點！美股全紅那指再創高　台股今再戰歷史新高 - 三立新聞",
-          "美股晶片股跌深強彈，台指期夜盤上漲779點-CMoney研究員發文 - CMoney投資網誌",
-          "台股吹反攻號角？！台指期夜盤大漲779點 台積電ADR漲2% - 鏡新聞",
-          "TWA00 加權指數- 台指期夜盤大漲779點，重返3萬7 - 股市爆料同學會 - CMoney"
+          "【美股止跌了！4大指數開盤均上揚 台指期夜盤漲近500點】\n（#大表哥） - Facebook",
+          "美股收黑費半重挫3.07%，台積電ADR走弱、台指期夜盤跌474點-財經焦點情報站 - CMoney投資網誌",
+          "台股盤前／台指期夜盤跌474點 台積電ADR跌2.35%、仍溢價逾4% - 優分析 UAnalyze",
+          "台股今恐不妙！美股全面收黑 台指期夜盤下挫474點 - Yahoo股市"
         ]
       }
     },
     "resolve": "多來源一致",
-    "settle_used": 36522.0
+    "settle_used": 37104.0
   }
 }
