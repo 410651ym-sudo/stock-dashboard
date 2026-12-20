@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T03:40:15.303978Z",
+  "updated_at": "2026-12-20T03:25:29.776929Z",
   "overnight": {
     "dow_pct": 1.23,
     "nasdaq_pct": 1.92,
@@ -23,7 +23,7 @@
   },
   "macro": {
     "us10y_yield": null,
-    "wti_price": 77.73
+    "wti_price": null
   },
   "taifex_day": {
     "date": "20261218",
@@ -96,10 +96,9 @@
     "change": 842.0,
     "change_pct": 2.17,
     "sources": [
-      "期交所即時",
-      "新聞推算"
+      "期交所即時"
     ],
-    "confidence": "confirmed"
+    "confidence": "single"
   },
   "taifex_night_debug": {
     "mis": {
@@ -128,16 +127,14 @@
     "news": {
       "raw": {
         "change": 842.0,
-        "count": 6,
+        "count": 1,
         "titles": [
-          "台指期夜盤又飆842點！外資買超207億卻連4日增空單與投信上演10萬口多空對決- 上市櫃 - 旺得富理財網",
-          "美股強勢反彈！AI信心回穩連3紅　台指期夜盤漲842點 - ETtoday新聞雲",
-          "美股連3紅！那指單週狂漲5.5% 台指期夜盤大漲842點 - Newtalk新聞",
-          "星期一大反攻？美股四大指數收紅 台指期夜盤飆漲842點 - 民視新聞網"
+          "2330 台積電 - 台指期夜盤大漲842點，明天到底是衝4 萬點還是內資獨角戲- 股市爆料同學會 - CMoney"
         ]
-      }
+      },
+      "rejected": "同一漲跌點數的標題少於 2 篇，或缺少結算價"
     },
-    "resolve": "多來源一致",
+    "resolve": "只有單一來源",
     "settle_used": 38729.0
   }
 }
