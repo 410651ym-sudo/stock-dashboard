@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-20T03:25:29.776929Z",
+  "updated_at": "2026-12-21T03:44:27.543382Z",
   "overnight": {
     "dow_pct": 1.23,
     "nasdaq_pct": 1.92,
-    "usdtwd": 33.07
+    "usdtwd": 33.04
   },
   "taiwan_focus": {
-    "tsmc_close": 2125.0,
-    "mtk_close": 3630.0,
-    "taiex_close": 38437.0
+    "tsmc_close": 2195.0,
+    "mtk_close": 3850.0,
+    "taiex_close": 39581.0
   },
   "institutional_flow": {
     "foreign": 207.71,
@@ -16,13 +16,13 @@
     "dealer": 29.38
   },
   "technical": {
-    "rsi14": 37.7,
-    "k": 45.7,
-    "d": 31.1,
-    "bias20": -1.37
+    "rsi14": 41.6,
+    "k": 63.5,
+    "d": 41.9,
+    "bias20": 1.21
   },
   "macro": {
-    "us10y_yield": null,
+    "us10y_yield": 4.99,
     "wti_price": null
   },
   "taifex_day": {
@@ -96,9 +96,11 @@
     "change": 842.0,
     "change_pct": 2.17,
     "sources": [
-      "期交所即時"
+      "期交所即時",
+      "期交所CSV",
+      "新聞推算"
     ],
-    "confidence": "single"
+    "confidence": "confirmed"
   },
   "taifex_night_debug": {
     "mis": {
@@ -113,13 +115,13 @@
     },
     "csv": {
       "raw": {
-        "last": 40075.0,
-        "change": 1538.0,
-        "date": "20261218",
+        "last": 39571.0,
+        "change": 842.0,
+        "date": "20261221",
         "month": "202701"
       },
-      "fresh": false,
-      "base_ok": false
+      "fresh": true,
+      "base_ok": true
     },
     "yahoo": {
       "error": "Yahoo 頁面找不到夜盤報價"
@@ -127,14 +129,16 @@
     "news": {
       "raw": {
         "change": 842.0,
-        "count": 1,
+        "count": 10,
         "titles": [
-          "2330 台積電 - 台指期夜盤大漲842點，明天到底是衝4 萬點還是內資獨角戲- 股市爆料同學會 - CMoney"
+          "美股四巫日科技股領漲，台指期夜盤上漲842點-CMoney研究員發文 - CMoney投資網誌",
+          "美股連3紅！台指期夜盤飆842點 台股伺機叩關4萬點 - TVBS新聞",
+          "【盤前】美股連3紅Anthropic暴漲12％！台指夜盤飆842點 台股今拚續攻 - Yahoo新聞",
+          "美股連3紅、台指期夜盤漲842點　台股伺機挑戰4萬點關卡 - 經濟日報"
         ]
-      },
-      "rejected": "同一漲跌點數的標題少於 2 篇，或缺少結算價"
+      }
     },
-    "resolve": "只有單一來源",
+    "resolve": "多來源一致",
     "settle_used": 38729.0
   }
 }
