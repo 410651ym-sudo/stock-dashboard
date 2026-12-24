@@ -1,94 +1,94 @@
 {
-  "updated_at": "2026-12-23T04:35:09.654195Z",
+  "updated_at": "2026-12-24T04:40:56.501397Z",
   "overnight": {
-    "dow_pct": 0.45,
-    "nasdaq_pct": -1.08,
-    "usdtwd": 33.13
+    "dow_pct": 0.65,
+    "nasdaq_pct": 1.14,
+    "usdtwd": 33.04
   },
   "taiwan_focus": {
-    "tsmc_close": 2080.0,
-    "mtk_close": 3560.0,
-    "taiex_close": 37506.0
+    "tsmc_close": 2120.0,
+    "mtk_close": 3540.0,
+    "taiex_close": 38048.0
   },
   "institutional_flow": {
-    "foreign": -158.11,
-    "trust": -20.6,
-    "dealer": 3.92
+    "foreign": 104.37,
+    "trust": -95.12,
+    "dealer": -35.93
   },
   "technical": {
-    "rsi14": 35.9,
-    "k": 60.6,
-    "d": 48.0,
-    "bias20": -3.77
+    "rsi14": 38.3,
+    "k": 64.2,
+    "d": 57.9,
+    "bias20": -2.27
   },
   "macro": {
     "us10y_yield": 5.02,
-    "wti_price": 77.73
+    "wti_price": 86.64
   },
   "taifex_day": {
-    "date": "20261222",
-    "last": 38952.0,
-    "change": -940.0,
-    "change_pct": -2.36
+    "date": "20261223",
+    "last": 37391.0,
+    "change": -1535.0,
+    "change_pct": -3.94
   },
   "taifex_day_debug": {
-    "date": "20261222",
+    "date": "20261223",
     "contract_month": "202701",
     "session": "一般",
-    "last": "38952",
-    "change": "-940",
-    "pct": "-2.36%",
-    "volume": "51958",
-    "settlement": "38926",
+    "last": "37391",
+    "change": "-1535",
+    "pct": "-3.94%",
+    "volume": "70284",
+    "settlement": "37364",
     "tx_night_rows": [
       {
         "month": "202701",
-        "last": "38952",
-        "volume": "51958",
-        "date": "20261222"
+        "last": "37391",
+        "volume": "70284",
+        "date": "20261223"
       },
       {
         "month": "202702",
-        "last": "39000",
-        "volume": "175",
-        "date": "20261222"
+        "last": "37536",
+        "volume": "234",
+        "date": "20261223"
       },
       {
         "month": "202703",
-        "last": "39023",
-        "volume": "21",
-        "date": "20261222"
+        "last": "37589",
+        "volume": "18",
+        "date": "20261223"
       },
       {
         "month": "202706",
-        "last": "-",
-        "volume": "0",
-        "date": "20261222"
+        "last": "38008",
+        "volume": "1",
+        "date": "20261223"
       },
       {
         "month": "202709",
-        "last": "39648",
-        "volume": "1",
-        "date": "20261222"
+        "last": "38242",
+        "volume": "2",
+        "date": "20261223"
       },
       {
         "month": "202712",
-        "last": "39790",
-        "volume": "3",
-        "date": "20261222"
+        "last": "-",
+        "volume": "0",
+        "date": "20261223"
       },
       {
         "month": "202701/202702",
-        "last": "146",
-        "volume": "48",
-        "date": "20261222"
+        "last": "145",
+        "volume": "59",
+        "date": "20261223"
       }
     ]
   },
   "taifex_night": {
-    "last": 38592.0,
-    "change": -334.0,
-    "change_pct": -0.86,
+    "last": 38162.0,
+    "change": 798.0,
+    "change_pct": 2.14,
     "sources": [
       "期交所即時",
       "期交所CSV",
@@ -99,19 +99,19 @@
   "taifex_night_debug": {
     "mis": {
       "raw": {
-        "last": 38592.0,
-        "change": -334.0,
-        "ref": 38926.0,
-        "stamp": "20261222 045958",
+        "last": 38162.0,
+        "change": 798.0,
+        "ref": 37364.0,
+        "stamp": "20261223 045959",
         "symbol": "TXFA7-M"
       },
       "base_ok": true
     },
     "csv": {
       "raw": {
-        "last": 38592.0,
-        "change": -334.0,
-        "date": "20261223",
+        "last": 38162.0,
+        "change": 798.0,
+        "date": "20261224",
         "month": "202701"
       },
       "fresh": true,
@@ -122,17 +122,17 @@
     },
     "news": {
       "raw": {
-        "change": -334.0,
-        "count": 7,
+        "change": 798.0,
+        "count": 5,
         "titles": [
-          "美通過最嚴格晶片管制法案 台指期夜盤重挫逾700點 - udn",
-          "標普砍評輝達、美中晶片戰起...台指期夜盤挫334點！台股今日38K不妙？分析師給指引：操作3原則曝光- 上市櫃 - 旺得富理財網",
-          "台積電ADR挫3%台指期夜盤跌334點台股關注AI權值股| 證券 - 中央社 CNA",
-          "台積電ADR挫跌3% 台指期夜盤下跌334點 - udn"
+          "台股今天拚反彈？台指期夜盤強彈近800點 台積電期貨收漲2.65% - Yahoo股市",
+          "美中貿易休戰半年！美股反彈收復5萬點　台指期夜盤漲近800點 - ETtoday財經雲",
+          "台指期夜盤漲近800點投顧：台股跌勢止緩醞釀反彈| 證券 - 中央社 CNA",
+          "台股有救了？台指期夜盤狂飆798點 今日開盤有望反攻 - 民視新聞網"
         ]
       }
     },
     "resolve": "多來源一致",
-    "settle_used": 38926.0
+    "settle_used": 37364.0
   }
 }
