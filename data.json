@@ -1,138 +1,126 @@
 {
-  "updated_at": "2026-12-24T04:40:56.501397Z",
+  "updated_at": "2026-12-25T04:22:47.628656Z",
   "overnight": {
-    "dow_pct": 0.65,
-    "nasdaq_pct": 1.14,
-    "usdtwd": 33.04
+    "dow_pct": 0.86,
+    "nasdaq_pct": 0.63,
+    "usdtwd": 32.98
   },
   "taiwan_focus": {
     "tsmc_close": 2120.0,
-    "mtk_close": 3540.0,
-    "taiex_close": 38048.0
+    "mtk_close": 3515.0,
+    "taiex_close": 38040.0
   },
   "institutional_flow": {
-    "foreign": 104.37,
-    "trust": -95.12,
-    "dealer": -35.93
+    "foreign": 253.0,
+    "trust": -49.9,
+    "dealer": 14.51
   },
   "technical": {
-    "rsi14": 38.3,
-    "k": 64.2,
+    "rsi14": 38.2,
+    "k": 64.1,
     "d": 57.9,
-    "bias20": -2.27
+    "bias20": -2.29
   },
   "macro": {
     "us10y_yield": 5.02,
     "wti_price": 86.64
   },
   "taifex_day": {
-    "date": "20261223",
-    "last": 37391.0,
-    "change": -1535.0,
-    "change_pct": -3.94
+    "date": "20261224",
+    "last": 38306.0,
+    "change": 942.0,
+    "change_pct": 2.52
   },
   "taifex_day_debug": {
-    "date": "20261223",
+    "date": "20261224",
     "contract_month": "202701",
     "session": "一般",
-    "last": "37391",
-    "change": "-1535",
-    "pct": "-3.94%",
-    "volume": "70284",
-    "settlement": "37364",
+    "last": "38306",
+    "change": "942",
+    "pct": "2.52%",
+    "volume": "46609",
+    "settlement": "38287",
     "tx_night_rows": [
       {
         "month": "202701",
-        "last": "37391",
-        "volume": "70284",
-        "date": "20261223"
+        "last": "38306",
+        "volume": "46609",
+        "date": "20261224"
       },
       {
         "month": "202702",
-        "last": "37536",
-        "volume": "234",
-        "date": "20261223"
+        "last": "38438",
+        "volume": "102",
+        "date": "20261224"
       },
       {
         "month": "202703",
-        "last": "37589",
-        "volume": "18",
-        "date": "20261223"
+        "last": "38581",
+        "volume": "9",
+        "date": "20261224"
       },
       {
         "month": "202706",
-        "last": "38008",
+        "last": "38750",
         "volume": "1",
-        "date": "20261223"
+        "date": "20261224"
       },
       {
         "month": "202709",
-        "last": "38242",
-        "volume": "2",
-        "date": "20261223"
+        "last": "38720",
+        "volume": "11",
+        "date": "20261224"
       },
       {
         "month": "202712",
-        "last": "-",
-        "volume": "0",
-        "date": "20261223"
+        "last": "38283",
+        "volume": "10",
+        "date": "20261224"
       },
       {
         "month": "202701/202702",
         "last": "145",
-        "volume": "59",
-        "date": "20261223"
+        "volume": "2",
+        "date": "20261224"
+      },
+      {
+        "month": "202701/202703",
+        "last": "272",
+        "volume": "2",
+        "date": "20261224"
       }
     ]
   },
   "taifex_night": {
-    "last": 38162.0,
-    "change": 798.0,
-    "change_pct": 2.14,
+    "last": 37988.0,
+    "change": -299.0,
+    "change_pct": -0.78,
     "sources": [
-      "期交所即時",
-      "期交所CSV",
       "新聞推算"
     ],
-    "confidence": "confirmed"
+    "confidence": "single"
   },
   "taifex_night_debug": {
     "mis": {
-      "raw": {
-        "last": 38162.0,
-        "change": 798.0,
-        "ref": 37364.0,
-        "stamp": "20261223 045959",
-        "symbol": "TXFA7-M"
-      },
-      "base_ok": true
+      "error": "403 Client Error: Forbidden for url: https://mis.taifex.com.tw/futures/api/getQuoteList"
     },
     "csv": {
-      "raw": {
-        "last": 38162.0,
-        "change": 798.0,
-        "date": "20261224",
-        "month": "202701"
-      },
-      "fresh": true,
-      "base_ok": true
+      "error": "403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/dlFutDataDown"
     },
     "yahoo": {
       "error": "Yahoo 頁面找不到夜盤報價"
     },
     "news": {
       "raw": {
-        "change": 798.0,
-        "count": 5,
+        "change": -299.0,
+        "count": 2,
         "titles": [
-          "台股今天拚反彈？台指期夜盤強彈近800點 台積電期貨收漲2.65% - Yahoo股市",
-          "美中貿易休戰半年！美股反彈收復5萬點　台指期夜盤漲近800點 - ETtoday財經雲",
-          "台指期夜盤漲近800點投顧：台股跌勢止緩醞釀反彈| 證券 - 中央社 CNA",
-          "台股有救了？台指期夜盤狂飆798點 今日開盤有望反攻 - 民視新聞網"
+          "聖誕休市三天不漲不跌，但夜盤先跌299點：38,000週一見真章 - vocus.cc",
+          "美股騙線費半翻黑！夜盤急殺299點破三萬八 - 聚財網"
         ]
       }
     },
-    "resolve": "多來源一致",
-    "settle_used": 37364.0
+    "resolve": "只有單一來源",
+    "settle_used": 38287.0
   }
 }
