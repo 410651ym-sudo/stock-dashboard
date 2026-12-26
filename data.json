@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T04:22:47.628656Z",
+  "updated_at": "2026-12-26T04:20:38.564184Z",
   "overnight": {
     "dow_pct": 0.86,
     "nasdaq_pct": 0.63,
@@ -92,13 +92,11 @@
     ]
   },
   "taifex_night": {
-    "last": 37988.0,
-    "change": -299.0,
-    "change_pct": -0.78,
-    "sources": [
-      "新聞推算"
-    ],
-    "confidence": "single"
+    "last": null,
+    "change": null,
+    "change_pct": null,
+    "sources": [],
+    "confidence": "none"
   },
   "taifex_night_debug": {
     "mis": {
@@ -111,16 +109,9 @@
       "error": "Yahoo 頁面找不到夜盤報價"
     },
     "news": {
-      "raw": {
-        "change": -299.0,
-        "count": 2,
-        "titles": [
-          "聖誕休市三天不漲不跌，但夜盤先跌299點：38,000週一見真章 - vocus.cc",
-          "美股騙線費半翻黑！夜盤急殺299點破三萬八 - 聚財網"
-        ]
-      }
+      "error": "新聞標題中找不到夜盤漲跌點數"
     },
-    "resolve": "只有單一來源",
+    "resolve": "沒有任何來源取得有效的夜盤資料",
     "settle_used": 38287.0
   }
 }
