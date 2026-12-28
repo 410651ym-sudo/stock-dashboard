@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-27T03:59:22.155146Z",
+  "updated_at": "2026-12-28T04:28:31.656823Z",
   "overnight": {
     "dow_pct": 0.86,
     "nasdaq_pct": 0.63,
-    "usdtwd": 32.98
+    "usdtwd": 33.05
   },
   "taiwan_focus": {
-    "tsmc_close": 2120.0,
-    "mtk_close": 3515.0,
-    "taiex_close": 38040.0
+    "tsmc_close": 2130.0,
+    "mtk_close": 3485.0,
+    "taiex_close": 38035.0
   },
   "institutional_flow": {
     "foreign": 253.0,
@@ -16,10 +16,10 @@
     "dealer": 14.51
   },
   "technical": {
-    "rsi14": 38.2,
-    "k": 64.1,
-    "d": 57.9,
-    "bias20": -2.29
+    "rsi14": 45.9,
+    "k": 65.0,
+    "d": 60.2,
+    "bias20": -2.14
   },
   "macro": {
     "us10y_yield": 5.02,
@@ -92,26 +92,50 @@
     ]
   },
   "taifex_night": {
-    "last": null,
-    "change": null,
-    "change_pct": null,
-    "sources": [],
-    "confidence": "none"
+    "last": 37988.0,
+    "change": -299.0,
+    "change_pct": -0.78,
+    "sources": [
+      "期交所即時",
+      "期交所CSV"
+    ],
+    "confidence": "confirmed"
   },
   "taifex_night_debug": {
     "mis": {
-      "error": "403 Client Error: Forbidden for url: https://mis.taifex.com.tw/futures/api/getQuoteList"
+      "raw": {
+        "last": 37988.0,
+        "change": -299.0,
+        "ref": 38287.0,
+        "stamp": "20261224 045953",
+        "symbol": "TXFA7-M"
+      },
+      "base_ok": true
     },
     "csv": {
-      "error": "403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/dlFutDataDown"
+      "raw": {
+        "last": 37988.0,
+        "change": -299.0,
+        "date": "20261228",
+        "month": "202701"
+      },
+      "fresh": true,
+      "base_ok": true
     },
     "yahoo": {
       "error": "Yahoo 頁面找不到夜盤報價"
     },
     "news": {
-      "error": "新聞標題中找不到夜盤漲跌點數"
+      "raw": {
+        "change": -299.0,
+        "count": 1,
+        "titles": [
+          "台指期夜盤跌299點、川普證實限制AI晶片輸中，楠梓電(2316)漲停-CMoney研究員發文 - CMoney投資網誌"
+        ]
+      },
+      "rejected": "同一漲跌點數的標題少於 2 篇，或缺少結算價"
     },
-    "resolve": "沒有任何來源取得有效的夜盤資料",
+    "resolve": "多來源一致",
     "settle_used": 38287.0
   }
 }
