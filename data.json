@@ -1,122 +1,123 @@
 {
-  "updated_at": "2026-12-28T04:28:31.656823Z",
+  "updated_at": "2026-12-29T05:43:17.775621Z",
   "overnight": {
-    "dow_pct": 0.86,
-    "nasdaq_pct": 0.63,
+    "dow_pct": -0.11,
+    "nasdaq_pct": -0.38,
     "usdtwd": 33.05
   },
   "taiwan_focus": {
-    "tsmc_close": 2130.0,
-    "mtk_close": 3485.0,
-    "taiex_close": 38035.0
+    "tsmc_close": 2140.0,
+    "mtk_close": 3670.0,
+    "taiex_close": 38744.0
   },
   "institutional_flow": {
-    "foreign": 253.0,
-    "trust": -49.9,
-    "dealer": 14.51
+    "foreign": 17.06,
+    "trust": 23.44,
+    "dealer": -3.47
   },
   "technical": {
-    "rsi14": 45.9,
-    "k": 65.0,
-    "d": 60.2,
-    "bias20": -2.14
+    "rsi14": 49.0,
+    "k": 69.8,
+    "d": 63.2,
+    "bias20": 0.01
   },
   "macro": {
-    "us10y_yield": 5.02,
+    "us10y_yield": 5.04,
     "wti_price": 86.64
   },
   "taifex_day": {
-    "date": "20261224",
-    "last": 38306.0,
-    "change": 942.0,
-    "change_pct": 2.52
+    "date": "20261228",
+    "last": 37980.0,
+    "change": -307.0,
+    "change_pct": -0.8
   },
   "taifex_day_debug": {
-    "date": "20261224",
+    "date": "20261228",
     "contract_month": "202701",
     "session": "一般",
-    "last": "38306",
-    "change": "942",
-    "pct": "2.52%",
-    "volume": "46609",
-    "settlement": "38287",
+    "last": "37980",
+    "change": "-307",
+    "pct": "-0.80%",
+    "volume": "58185",
+    "settlement": "37983",
     "tx_night_rows": [
       {
         "month": "202701",
-        "last": "38306",
-        "volume": "46609",
-        "date": "20261224"
+        "last": "37980",
+        "volume": "58185",
+        "date": "20261228"
       },
       {
         "month": "202702",
-        "last": "38438",
-        "volume": "102",
-        "date": "20261224"
+        "last": "38155",
+        "volume": "127",
+        "date": "20261228"
       },
       {
         "month": "202703",
-        "last": "38581",
-        "volume": "9",
-        "date": "20261224"
+        "last": "38278",
+        "volume": "5",
+        "date": "20261228"
       },
       {
         "month": "202706",
-        "last": "38750",
-        "volume": "1",
-        "date": "20261224"
+        "last": "38959",
+        "volume": "6",
+        "date": "20261228"
       },
       {
         "month": "202709",
-        "last": "38720",
-        "volume": "11",
-        "date": "20261224"
+        "last": "38854",
+        "volume": "2",
+        "date": "20261228"
       },
       {
         "month": "202712",
-        "last": "38283",
-        "volume": "10",
-        "date": "20261224"
+        "last": "-",
+        "volume": "0",
+        "date": "20261228"
       },
       {
         "month": "202701/202702",
-        "last": "145",
-        "volume": "2",
-        "date": "20261224"
+        "last": "143",
+        "volume": "1",
+        "date": "20261228"
       },
       {
         "month": "202701/202703",
-        "last": "272",
+        "last": "264",
         "volume": "2",
-        "date": "20261224"
+        "date": "20261228"
       }
     ]
   },
   "taifex_night": {
-    "last": 37988.0,
-    "change": -299.0,
-    "change_pct": -0.78,
+    "last": 38627.0,
+    "change": 644.0,
+    "change_pct": 1.7,
     "sources": [
       "期交所即時",
-      "期交所CSV"
+      "期交所CSV",
+      "新聞推算"
     ],
     "confidence": "confirmed"
   },
   "taifex_night_debug": {
     "mis": {
       "raw": {
-        "last": 37988.0,
-        "change": -299.0,
-        "ref": 38287.0,
-        "stamp": "20261224 045953",
+        "last": 38627.0,
+        "change": 644.0,
+        "ref": 37983.0,
+        "stamp": "20261228 045958",
         "symbol": "TXFA7-M"
       },
       "base_ok": true
     },
     "csv": {
       "raw": {
-        "last": 37988.0,
-        "change": -299.0,
-        "date": "20261228",
+        "last": 38627.0,
+        "change": 644.0,
+        "date": "20261229",
         "month": "202701"
       },
       "fresh": true,
@@ -127,15 +128,17 @@
     },
     "news": {
       "raw": {
-        "change": -299.0,
-        "count": 1,
+        "change": 644.0,
+        "count": 9,
         "titles": [
-          "台指期夜盤跌299點、川普證實限制AI晶片輸中，楠梓電(2316)漲停-CMoney研究員發文 - CMoney投資網誌"
+          "費半逆勢漲助攻！台指期夜盤V轉狂飆收漲644點 台股今反彈有望 - Yahoo股市",
+          "台指期夜盤漲644點、費半上漲0.84%，家登(3680)漲停-CMoney研究員發文 - CMoney投資網誌",
+          "台股盤前／台指期夜盤漲644點外資前一日淨空單仍逾9.8萬口| 優分析 - LINE TODAY",
+          "美軍襲擊古巴！美股三大指數收黑、費半逆漲0.84% 台指期夜盤飆644點 - Yahoo股市"
         ]
-      },
-      "rejected": "同一漲跌點數的標題少於 2 篇，或缺少結算價"
+      }
     },
     "resolve": "多來源一致",
-    "settle_used": 38287.0
+    "settle_used": 37983.0
   }
 }
